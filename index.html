@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Chess</title>
+    <meta name="color-scheme" content="dark" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="topbar">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="titles">
+            <div class="title">3D CHESS</div>
+            <div class="subtitle">Futuristic • Premium • Offline-first UI</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <div class="pill" id="statusPill">
+            <span class="dot" id="turnDot"></span>
+            <span id="turnText">White to move</span>
+            <span id="checkText" class="check"></span>
+          </div>
+          <button class="btn ghost" id="toggleSoundBtn" title="Sound">SFX</button>
+          <button class="btn ghost" id="toggleRotateBtn" title="Rotate board each turn">Rotate</button>
+        </div>
+      </div>
+
+      <div id="layout">
+        <div id="viewportWrap">
+          <div id="viewport"></div>
+
+          <div id="hudOverlay">
+            <div id="thinking" class="thinking hidden">AI THINKING…</div>
+            <div id="hint" class="hint">Select a piece to see legal moves.</div>
+          </div>
+
+          <div id="loading">
+            <div class="loading-inner">
+              <div class="spinner"></div>
+              <div class="loading-title">INITIALIZING 3D SCENE</div>
+              <div class="loading-sub">Optimizing shaders & lighting…</div>
+            </div>
+          </div>
+        </div>
+
+        <aside id="sidebar">
+          <div class="panel">
+            <div class="panel-title">Mode</div>
+            <div class="row">
+              <select id="modeSelect" class="select">
+                <option value="ai">Vs AI</option>
+                <option value="local">Local 2-Player</option>
+              </select>
+              <select id="difficultySelect" class="select">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Controls</div>
+            <div class="row">
+              <button id="restartBtn" class="btn danger">Restart</button>
+              <button id="undoBtn" class="btn">Undo</button>
+            </div>
+            <div class="meta">
+              <div><span class="k">Camera</span> Drag • <span class="k">Zoom</span> Wheel/Pinch</div>
+              <div><span class="k">Tap</span> piece then target square</div>
+            </div>
+          </div>
+
+          <div class="panel grow">
+            <div class="panel-title">Move History</div>
+            <ol id="moveList" class="moves"></ol>
+          </div>
+
+          <div class="panel compact">
+            <div class="panel-title">Tips</div>
+            <div class="meta">
+              <div>Valid moves glow on the board.</div>
+              <div>Illegal moves are blocked (king safety enforced).</div>
+              <div>Castling, en passant, and promotion supported.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="promotionModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Promote pawn">
+      <div class="modal-card">
+        <div class="modal-title">Promote to</div>
+        <div class="promo-grid">
+          <button class="promo" data-piece="q" title="Queen">Q</button>
+          <button class="promo" data-piece="r" title="Rook">R</button>
+          <button class="promo" data-piece="b" title="Bishop">B</button>
+          <button class="promo" data-piece="n" title="Knight">N</button>
+        </div>
+        <div class="modal-sub">Choose the piece for promotion.</div>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
+
